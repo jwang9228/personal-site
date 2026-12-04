@@ -1,17 +1,19 @@
+'use client';
 import { MAIN_GAME, GAMES } from '@/app/lib/constants';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useQueueTimer } from '../utils/useQueueTimer';
 
 export default function Games() {
   const queueTime = useQueueTimer();
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section className='flex flex-col gap-3'>
+    <div className='flex flex-col gap-3'>
       <div className='flex justify-start items-center 
         pl-0.5 gap-2.5 min-w-0'>
         <motion.span 
           className='block size-1.5 shrink-0 bg-accent-dark rounded-full'
-          animate={{
+          animate={reduceMotion ? undefined : {
             opacity: [0.25, 1],
             scale: [0.98, 1.02]
           }}
@@ -38,7 +40,7 @@ export default function Games() {
             key={game}
             className='flex gap-x-3 text-xs font-mono'
           >
-            <span className='text-background/25 select-none'>
+            <span aria-hidden className='text-background/25 select-none'>
               {index === GAMES.length - 1 ? '└─' : '├─'}
             </span>
             <span className='text-background/60 tracking-wide'>
@@ -47,6 +49,6 @@ export default function Games() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   )
 }

@@ -6,7 +6,7 @@ import {
 
 export default function AboutMe() {
   return (
-    <section className='flex flex-col gap-y-6'>
+    <div className='flex flex-col gap-y-6'>
       <p className='text-sm text-background/90 leading-relaxed'>
         {ABOUT_ME_STATEMENT}
       </p>
@@ -16,6 +16,6 @@ export default function AboutMe() {
         <span>{ABOUT_ME_BASED_LOCATION}</span>
         <span>{ABOUT_ME_ORIGIN_LOCATION}</span>
       </p>
-    </section>
+    </div>
   )
 }

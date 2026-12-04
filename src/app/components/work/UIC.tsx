@@ -1,35 +1,9 @@
 import Image from 'next/image';
-
-interface UICModel {
-  name: string;
-  label: string;
-  sizeClass: string; 
-};
-
-const UICModels: UICModel[] = [
-  { 
-    name: 'N96', 
-    label: 'Checkout',
-    sizeClass: 'w-1/5 tablet:w-1/7 laptop:w-1/9' 
-  }, 
-  { 
-    name: 'CT20P', 
-    label: 'Customer Payment',
-    sizeClass: 'w-1/4 tablet:w-1/6 laptop:w-1/7' 
-  },
-  { 
-    name: 'EF20',
-    label: 'Post-Auth Adjustments',
-    sizeClass: 'w-3/10 tablet:w-1/5 laptop:w-1/6' 
-  } 
-];
-
-const designStatement = [
-  'Restaurant point-of-sale applications',
-  'require interfaces that are highly responsive and', 
-  'instantly intuitive - UI that demonstrates meticulous care',
-  'for user experience at every stage of the transaction flow.'
-].join(' ');
+import {
+  UIC_DESIGN_STATEMENT,
+  UIC_MODELS,
+  UIC_SHOWCASE_LABEL
+} from '@/app/lib/constants';
 
 export default function UIC() {
   return (
@@ -38,35 +12,35 @@ export default function UIC() {
         pt-4 pb-12'
       >
         <span className='font-mono uppercase text-xs text-primary/70'>
-          {'// System Design'}
+          {UIC_SHOWCASE_LABEL}
         </span>
-        <p className='text-sm text-primary/85 
+        <p className='text-sm text-primary/85
           leading-relaxed max-w-2xl'
         >
-          {designStatement}
+          {UIC_DESIGN_STATEMENT}
         </p>
       </div>
-      <div className='flex flex-row 
+      <div className='flex flex-row
         items-baseline justify-start gap-8 tablet:gap-28'>
-        {UICModels.map((model, i) => (
-          <div 
-            key={model.name} 
+        {UIC_MODELS.map((model, i) => (
+          <div
+            key={model.name}
             className={`flex flex-col items-center gap-y-4
               shrink-0 ${model.sizeClass}`}
           >
               <Image
-                src={`/experience/uic/${model.name}.webp`} 
-                alt={model.name}
-                width={600} 
+                src={`/experience/uic/${model.name}.webp`}
+                alt={model.alt}
+                width={600}
                 height={600}
-                className='w-full h-auto object-contain' 
+                className='w-full h-auto object-contain'
               />
               <div className='hidden tablet:flex justify-center items-baseline
                 gap-x-2.5 whitespace-nowrap'>
                 <span className='text-xs text-primary/75'>
                   {(i + 1).toString().padStart(2, '0')}.
                 </span>
-                <span className='text-sm text-primary/85 
+                <span className='text-sm text-primary/85
                   tracking-wide'>
                   {model.label}
                 </span>

@@ -23,7 +23,9 @@ export interface SocialLink extends NavItem {
 }
 
 export const HEADER_HEIGHT = 61;
-export const SCROLL_OFFSET = 14;
+const SCROLL_OFFSET = 14;
+export const ABOUT_SCROLL_MARGIN = HEADER_HEIGHT - SCROLL_OFFSET;
+export const LIGHT_MODE_SENTINEL_ID = 'light-mode-sentinel';
 
 export const HEADER_NAV: NavItem[] = [
   { label: WORK_LABEL, href: '/' },
@@ -56,21 +58,19 @@ export const SOCIALS: SocialLink[] = [
   }
 ];
 
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 export function useNavClick() {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: scrollBehavior() });
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, label: string) => {
     e.preventDefault();
     if (label === WORK_LABEL) {
       scrollToTop();
     } else if (label === ABOUT_LABEL) {
-      const el = document.getElementById(ABOUT_LABEL);
-      if (!el) return;
-      window.scrollTo({ 
-        top: el.getBoundingClientRect().top + window.scrollY 
-          - HEADER_HEIGHT + SCROLL_OFFSET, 
-        behavior: 'smooth' 
-      });
+      document.getElementById(ABOUT_LABEL)?.scrollIntoView({ behavior: scrollBehavior() });
     }
   };
 
