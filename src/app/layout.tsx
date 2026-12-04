@@ -7,7 +7,7 @@ import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { Metadata, Viewport } from 'next';
 import { ReactNode } from 'react';
-import { DEV_NAME, MAIN_TITLE, SITE_URL } from './lib/constants';
+import { DEV_NAME, MAIN_TITLE, SECONDARY_TITLE, SITE_URL } from './lib/constants';
 import { SOCIALS } from './lib/navigation';
 
 const lora = Lora({ 
@@ -31,10 +31,10 @@ const jetbrains_mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s | Justin Wang',
-    default: 'Justin Wang | Software Engineer'
+    template: `%s | ${DEV_NAME}`,
+    default: `${DEV_NAME} | ${MAIN_TITLE}`
   },
-  description: 'Developer portfolio of Justin Wang.',
+  description: `Developer portfolio of ${DEV_NAME}, ${MAIN_TITLE} & ${SECONDARY_TITLE}.`,
   alternates: {
     canonical: '/',
   },
@@ -43,6 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: 'oklch(0.10 0.003 25)',
 }
 
 const personJsonLd = {

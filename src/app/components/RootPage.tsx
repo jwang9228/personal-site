@@ -1,9 +1,7 @@
-'use client';
-import { useRef, useState, useEffect } from 'react';
-import { useMotionValueEvent, useScroll, Variants } from 'motion/react';
-import { LightModeContext } from '../lib/context';
-import { motion } from 'motion/react';
-import { ABOUT_LABEL, HEADER_HEIGHT } from '../lib/navigation';
+import * as motion from 'motion/react-client';
+import type { Variants } from 'motion/react';
+import { ABOUT_LABEL, ABOUT_SCROLL_MARGIN, LIGHT_MODE_SENTINEL_ID } from '../lib/navigation';
+import Providers from './utils/Providers';
 import HeaderNav from './navigation/HeaderNav';
 import Hero from './hero/Hero';
 import Experience from './work/Experience';
@@ -24,51 +22,27 @@ const PAGE_VARIANTS: Variants = {
 };
 
 export default function RootPage() {
-  const { scrollY } = useScroll();
-  const lightModeRef = useRef<HTMLDivElement>(null);
-  const [isLightMode, setIsLightMode] = useState(false);
-
-  /* Set dark/light mode for header conditional styling depending on scroll position */
-  useMotionValueEvent(scrollY, 'change', () => {
-    const el = lightModeRef.current;
-    if (!el) return;
-    setIsLightMode(Math.round(el.getBoundingClientRect().top) <= HEADER_HEIGHT);
-  });
-
-  /* Update browser's address bar depending on dark/light mode. NOTE: Removed for Safari 26.0 */
-  useEffect(() => {
-    const root = document.documentElement;
-    const themeColor = isLightMode
-      ? getComputedStyle(root).getPropertyValue('--color-primary').trim()
-      : getComputedStyle(root).getPropertyValue('--color-background').trim();
-    let metaTag = document.querySelector('meta[name="theme-color"]');
-    if (!metaTag) {
-      metaTag = document.createElement('meta');
-      metaTag.setAttribute('name', 'theme-color');
-      document.head.appendChild(metaTag);
-    }
-    metaTag.setAttribute('content', themeColor);
-  }, [isLightMode]);
-
   return (
-    <LightModeContext.Provider value={isLightMode}>
+    <Providers>
       <div className='layout-root'>
         <HeaderNav />
         <main className='grow'>
           <motion.section variants={PAGE_VARIANTS} initial='hidden' animate='show'>
             <Hero />
             <Experience />
-            <div 
-              ref={lightModeRef} id={ABOUT_LABEL} 
-              className='text-background bg-primary 
+            <div
+              id={ABOUT_LABEL}
+              style={{ scrollMarginTop: ABOUT_SCROLL_MARGIN }}
+              className='text-background bg-primary
                 rounded-t-2xl tablet:rounded-t-3xl'
             >
+              <div id={LIGHT_MODE_SENTINEL_ID} aria-hidden />
               <About />
               <Footer />
             </div>
           </motion.section>
         </main>
       </div>
-    </LightModeContext.Provider>
+    </Providers>
   )
 }

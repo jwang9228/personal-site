@@ -1,5 +1,3 @@
-import UIC from '../components/work/UIC';
-
 export const SITE_URL = 'https://justinnwang.com';
 export const DEV_NAME = 'Justin Wang';
 export const DESIGN_STATEMENT = 'Designed and built with Next.js and Tailwind CSS'
@@ -8,6 +6,8 @@ export const MAIN_TITLE = 'Full Stack Developer';
 export const SECONDARY_TITLE = 'Design Engineer';
 
 /* Experience Interfaces */
+export type Showcase = 'uic';
+
 export interface ExperienceSection {
   company: string, 
   logo: string,
@@ -20,7 +20,7 @@ export interface Position {
   title: string,
   duration: string,
   description: string,
-  showcase?: React.ReactNode;
+  showcase?: Showcase;
   skills: Skill[]
 };
 
@@ -28,6 +28,8 @@ export interface Skill {
   skill: string,
   detail?: string
 };
+
+export const EXPERIENCE_LABEL = 'Experience';
 
 export const EXPERIENCES: ExperienceSection[] = [
   {
@@ -38,7 +40,7 @@ export const EXPERIENCES: ExperienceSection[] = [
     positions: [
       {
         title: 'Software Engineer',
-        duration: 'July 2026 — Present',
+        duration: 'Jul 2026 — Present',
         description: [
           "Android engineering for Mylow Companion, an AI-powered mobile assistant for Lowe's",
           "floor associates to help answer product questions and offer installation services."
@@ -57,16 +59,16 @@ export const EXPERIENCES: ExperienceSection[] = [
     positions: [
       {
         title: 'Software Engineer',
-        duration: 'Oct 2025 — July 2026',
+        duration: 'Oct 2025 — Jul 2026',
         description: [
           "Engineered secure, high-performance Point-of-Sale (POS) systems for native Android.",
           "Integrated UIC's payment engine with NEXGO hardware terminals,",
           'delivering fault-tolerant transaction flows for reliable daily commerce.'
         ].join(' '),
-        showcase: <UIC />,
+        showcase: 'uic',
         skills: [
           { skill: 'Android', detail: 'Kotlin, Compose, MVVM' },
-          { skill: 'Network', detail: 'TCP (XMl & JSON)' }
+          { skill: 'Network', detail: 'TCP (XML & JSON)' }
         ]
       }
     ]
@@ -105,6 +107,55 @@ export const EXPERIENCES: ExperienceSection[] = [
     ]
   }
 ];
+
+/* UIC Showcase */
+export interface UICModel {
+  name: string;
+  label: string;
+  alt: string;
+  sizeClass: string;
+};
+
+export const UIC_SHOWCASE_LABEL = '// System Design';
+
+export const UIC_DESIGN_STATEMENT = [
+  'Restaurant point-of-sale applications',
+  'require interfaces that are highly responsive and',
+  'instantly intuitive - UI that demonstrates meticulous care',
+  'for user experience at every stage of the transaction flow.'
+].join(' ');
+
+export const UIC_MODELS: UICModel[] = [
+  {
+    name: 'N96',
+    label: 'Checkout',
+    alt: 'NEXGO N96 handheld terminal showing the checkout keypad with a $1.99 charge',
+    sizeClass: 'w-1/5 tablet:w-1/7 laptop:w-1/9'
+  },
+  {
+    name: 'CT20P',
+    label: 'Customer Payment',
+    alt: 'NEXGO CT20P customer-facing terminal prompting to tap, insert or swipe a card for a $1.00 total',
+    sizeClass: 'w-1/4 tablet:w-1/6 laptop:w-1/7'
+  },
+  {
+    name: 'EF20',
+    label: 'Post-Auth Adjustments',
+    alt: 'NEXGO EF20 tablet showing the adjust-tip screen with tip percentage options',
+    sizeClass: 'w-3/10 tablet:w-1/5 laptop:w-1/6'
+  }
+];
+
+/* 404 Page */
+export const NOT_FOUND = {
+  code: '404',
+  message: '> Page not found',
+  detail: [
+    'This portfolio is a single-page layout —',
+    'there are no internal links to follow.'
+  ],
+  cta: 'Return Home'
+};
 
 /* About Section Interface */
 export interface AboutSectionLabels {

@@ -11,15 +11,17 @@ export default function HeaderNav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 flex py-4 
-        border-b border-primary-muted/30
-        ${isLightMode ? 'bg-primary' : 'backdrop-blur-sm'}
+      className={`sticky top-0 z-50 flex py-4
+        border-b border-primary-muted/30 backdrop-blur
+        transition-colors duration-ui ease-ui
+        ${isLightMode ? 'bg-primary' : 'bg-background/40'}
       `}
     >
       <nav className='flex justify-between w-full layout-px'>
         <button
           onClick={scrollToTop}
           className={`font-accent text-lg uppercase tracking-widest cursor-pointer
+            transition-colors duration-ui ease-ui
             ${isLightMode ? 'text-background' : 'text-primary'}`}
         >
           {DEV_NAME}

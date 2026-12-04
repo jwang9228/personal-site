@@ -8,11 +8,11 @@ export default function SkillsList({ skills }: { skills: Skill[] }) {
           key={skill.skill}
           className='flex items-baseline gap-x-2 text-sm font-mono'
         >   
-          <span className='text-primary/50'>{'>'}</span>
+          <span aria-hidden className='text-primary/50'>{'>'}</span>
           <span className='text-primary/85'>{skill.skill}</span>
           {skill.detail && (
             <span className='flex gap-x-1.5 pl-0.5 text-xs text-primary/65'>
-              <span>{'//'}</span>
+              <span aria-hidden>{'//'}</span>
               <span>{skill.detail}</span>
             </span>
           )}

@@ -16,7 +16,7 @@ export default function Active() {
   }, []);
 
   return (
-    <section className='flex flex-col gap-6'>
+    <div className='flex flex-col gap-6'>
       <ul className='flex justify-between laptop:justify-start 
         px-0.5 laptop:gap-x-12'>
         {ACTIVE_INTENSITY_HEATMAP.map((dayIntensityMapping, i) => (
@@ -51,6 +51,6 @@ export default function Active() {
           </AnimatePresence>
         </span>
       </p>
-    </section>
+    </div>
   )
 }

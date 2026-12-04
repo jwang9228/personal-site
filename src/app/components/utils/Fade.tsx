@@ -1,6 +1,6 @@
 'use client';
 import { motion, Variants } from 'motion/react';
-import { ReactNode, ElementType, memo } from 'react';
+import { ReactNode, ElementType } from 'react';
 
 /**
  * Animation trigger model
@@ -81,7 +81,7 @@ interface FadeProps {
   className?: string;
 }
 
-function Fade({
+export default function Fade({
   children,
   type = 'up',
   speed = 'section',
@@ -126,5 +126,3 @@ function Fade({
     </Component>
   )
 }
-
-export default memo(Fade);

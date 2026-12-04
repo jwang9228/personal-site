@@ -2,7 +2,7 @@ import { BUILD_PARTS, PCPart, PERIPHERALS } from '@/app/lib/constants'
 
 export default function PC() {
   return (
-    <section className='flex flex-col w-full justify-center'>
+    <div className='flex flex-col w-full justify-center'>
       <div className='grid grid-cols-1 laptop:grid-cols-12 gap-x-4 gap-y-2.5'>
         <div className='laptop:col-span-5'>
           <PartsList parts={BUILD_PARTS} />
@@ -11,7 +11,7 @@ export default function PC() {
           <PartsList parts={PERIPHERALS} />
         </div>
       </div>
-    </section>
+    </div>
   )
 }
 

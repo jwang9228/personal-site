@@ -10,8 +10,7 @@ import Active from './Active';
 import Games from './Games';
 import PC from './PC';
 import AboutMe from './AboutMe';
-import { motion } from 'motion/react';
-import { memo } from 'react';
+import * as motion from 'motion/react-client';
 
 // Fade ins are handled by children
 const ABOUT_SECTION_VARIANTS = {
@@ -24,7 +23,7 @@ const ABOUT_SECTION_VARIANTS = {
   }
 };
 
-function About() {
+export default function About() {
   return (
     <motion.div
       variants={ABOUT_SECTION_VARIANTS}
@@ -92,5 +91,3 @@ function AboutSection({
     </section>
   )
 }
-
-export default memo(About);

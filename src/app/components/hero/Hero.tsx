@@ -2,9 +2,8 @@ import { MAIN_TITLE, SECONDARY_TITLE } from '@/app/lib/constants';
 import { SOCIALS } from '@/app/lib/navigation';
 import Fade from '../utils/Fade';
 import Link from 'next/link';
-import { memo } from 'react';
 
-function Hero() {
+export default function Hero() {
   return (
     <section className='flex flex-col layout-px layout-py tablet:pt-9 gap-y-7'>
       <Fade 
@@ -25,13 +24,14 @@ function Hero() {
       >
         {SOCIALS.map(social => {
           const Icon = social.icon
+          const isExternal = social.href.startsWith('http')
 
           return (
             <Link
               key={social.href}
               href={social.href}
-              target='_blank'
-              rel='noopener noreferrer'
+              aria-label={social.label}
+              {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
             >
               <Icon className='text-primary/80 hover:text-accent
                 transition-colors duration-ui ease-ui size-7' />
@@ -42,5 +42,3 @@ function Hero() {
     </section>
   )
 }
-
-export default memo(Hero);

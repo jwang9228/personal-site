@@ -1,17 +1,28 @@
-import { EXPERIENCES, ExperienceSection, Position } from '@/app/lib/constants';
+import { 
+  EXPERIENCE_LABEL,
+  EXPERIENCES, 
+  ExperienceSection, 
+  Position, 
+  Showcase 
+} from '@/app/lib/constants';
 import { PiArrowUpRight } from 'react-icons/pi';
+import type { ComponentType } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import SkillsList from './SkillsList';
 import Fade from '../utils/Fade';
-import { memo } from 'react';
+import UIC from './UIC';
 
-function Experience() {
+const SHOWCASES: Record<Showcase, ComponentType> = {
+  uic: UIC
+};
+
+export default function Experience() {
   return (
     <section className='flex flex-col gap-y-6 layout-px layout-py pb-14'>
       <Fade speed='ui' trigger='inherit'>
         <p className='text-xs text-primary/95 uppercase font-bold'>
-          Experience
+          {EXPERIENCE_LABEL}
         </p>
       </Fade>
 
@@ -36,8 +47,6 @@ function Experience() {
   )
 }
 
-export default memo(Experience);
-
 function ExperienceHeader({ experience } : { experience: ExperienceSection} ) {
   return (
     <Link
@@ -51,7 +60,7 @@ function ExperienceHeader({ experience } : { experience: ExperienceSection} ) {
       >
         <Image
           src={`/experience/${experience.logo}`} 
-          alt={`${experience.company}`}
+          alt={`${experience.company} logo`}
           width={48}
           height={48}
           className='object-contain size-11 p-1.5' />
@@ -72,6 +81,8 @@ function ExperienceHeader({ experience } : { experience: ExperienceSection} ) {
 }
 
 function PositionSection({ position }: { position: Position }) {
+  const ShowcaseComponent = position.showcase && SHOWCASES[position.showcase];
+
   return (
     <li className='flex flex-col gap-y-5'>
       <div className='relative flex flex-col gap-y-5 pl-8'>
@@ -93,9 +104,9 @@ function PositionSection({ position }: { position: Position }) {
         <SkillsList skills={position.skills} />
       </div>
 
-      {position.showcase && (
+      {ShowcaseComponent && (
         <div className='pl-8'>
-          {position.showcase}
+          <ShowcaseComponent />
         </div>
       )}
     </li>
